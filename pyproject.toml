@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "pre-commit-hooks"
+version = "0.0.0"
+description = "Dummy package"
+authors = ["Garrytus <garrytus@outlook.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.14"
+pytest = "^9.0.2"
+
+[tool.poetry.scripts]
+check-for-binary-files = "pre_commit_hooks.check_for_binary_files:main"
+fix-end-of-files = "pre_commit_hooks.fix_end_of_files:main"
+replace-tabs-with-spaces = "pre_commit_hooks.replace_tabs_with_spaces:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = ["D203", "D213", "COM812"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
